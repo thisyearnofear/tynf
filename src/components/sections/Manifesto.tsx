@@ -2,7 +2,12 @@
 
 import { useScrollReveal } from "@/components/useScrollReveal";
 
-const lines = ["Ship fast", "Build in public", "Share the code", "Learn in the open"];
+const lines = [
+  "Working beats imagined",
+  "Public is the default",
+  "Forks are applause",
+  "Ship it while it's strange",
+];
 
 export default function Manifesto() {
   const scope = useScrollReveal<HTMLElement>();

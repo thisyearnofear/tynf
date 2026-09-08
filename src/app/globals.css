@@ -1093,55 +1093,6 @@ html.lenis body {
   margin-top: 3rem;
 }
 
-/* ---------- Footer newsletter ---------- */
-.footer__form {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: flex-end;
-  margin-top: 1.25rem;
-}
-.footer__input {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  padding: 0.6rem 1rem;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-  width: 180px;
-  outline: none;
-  transition: border-color 0.3s var(--ease);
-}
-.footer__input:focus {
-  border-color: var(--accent);
-}
-.footer__btn {
-  background: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 100px;
-  padding: 0.6rem 1.1rem;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #0a0a0c;
-  cursor: pointer;
-  transition: opacity 0.3s var(--ease);
-}
-.footer__btn:hover {
-  opacity: 0.85;
-}
-
-@media (max-width: 760px) {
-  .footer__form {
-    justify-content: flex-start;
-  }
-  .footer__input {
-    width: 100%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;

@@ -208,6 +208,9 @@ export default function CurveGallery({
       planes.push({ mesh, mat, label, t, phase: i * 1.7, id: p.id });
     });
 
+    const planeMeshes = planes.map((pl) => pl.mesh);
+    const accentById = new Map(projects.map((p) => [p.id, p.accent]));
+
     // scroll progress over the gallery's scroll length
     const progress = { v: 0 };
     const computeProgress = () => {
@@ -231,7 +234,7 @@ export default function CurveGallery({
       ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
       ndc.y = -(e.clientY / window.innerHeight) * 2 + 1;
       ray.setFromCamera(ndc, camera);
-      const hits = ray.intersectObjects(planes.map((pl) => pl.mesh));
+      const hits = ray.intersectObjects(planeMeshes);
       const hit = hits.length
         ? planes.find((p) => p.mesh === hits[0].object) ?? null
         : null;
@@ -255,7 +258,7 @@ export default function CurveGallery({
       if (hovered) onSelectRef.current(hovered.id, { x: e.clientX, y: e.clientY });
     };
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerdown", onClick);
+    canvas.addEventListener("pointerdown", onClick);
 
     const resize = () => {
       const w = window.innerWidth;
@@ -271,25 +274,28 @@ export default function CurveGallery({
     const clock = new THREE.Clock();
     let raf = 0;
     let running = true;
+    let inView = true;
+
+    const camPos = new THREE.Vector3();
+    const look = new THREE.Vector3();
+    const base = new THREE.Vector3();
 
     const render = () => {
       if (!running) return;
       const time = clock.getElapsedTime();
 
       const camT = 0.04 + progress.v * 0.92;
-      const camPos = curve.getPointAt(Math.min(camT, 1));
-      const look = curve.getPointAt(Math.min(camT + 0.05, 1));
-      camera.position.lerp(
-        new THREE.Vector3(camPos.x, camPos.y, camPos.z + 6.2),
-        0.1
-      );
+      curve.getPointAt(Math.min(camT, 1), camPos);
+      curve.getPointAt(Math.min(camT + 0.05, 1), look);
+      camPos.z += 6.2;
+      camera.position.lerp(camPos, 0.1);
       camera.lookAt(look.x, look.y, look.z);
 
       let nearestId: string | null = null;
       let nearestD = 1;
       planes.forEach((pl) => {
         const floatY = Math.sin(time * 0.6 + pl.phase) * 0.18;
-        const base = curve.getPointAt(pl.t);
+        curve.getPointAt(pl.t, base);
         pl.mesh.position.set(base.x, base.y + floatY, base.z);
         pl.label.position.set(base.x, base.y + floatY, base.z + 0.05);
         pl.mesh.lookAt(camera.position);
@@ -308,27 +314,39 @@ export default function CurveGallery({
         }
       });
 
-      if (nearestId && !reduce) setAccent(projects.find((p) => p.id === nearestId)!.accent);
+      const nearestAccent = nearestId ? accentById.get(nearestId) : undefined;
+      if (nearestAccent && !reduce) setAccent(nearestAccent);
 
       renderer.render(scene, camera);
       raf = requestAnimationFrame(render);
     };
     raf = requestAnimationFrame(render);
 
-    const onVis = () => {
-      running = !document.hidden;
+    const syncRunning = () => {
+      const shouldRun = !document.hidden && inView;
+      if (shouldRun === running) return;
+      running = shouldRun;
       if (running) raf = requestAnimationFrame(render);
     };
+    const onVis = () => syncRunning();
     document.addEventListener("visibilitychange", onVis);
+
+    // pause the loop entirely when the gallery scrolls out of view
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncRunning();
+    });
+    io.observe(wrap);
 
     return () => {
       running = false;
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", computeProgress);
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerdown", onClick);
+      canvas.removeEventListener("pointerdown", onClick);
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVis);
+      io.disconnect();
       document.body.style.cursor = "";
       geo.dispose();
       planes.forEach((pl) => {

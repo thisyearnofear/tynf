@@ -3,9 +3,12 @@
 import { useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
-import { heroIntro } from "../heroIntro";
 
-export default function Hero() {
+export default function Hero({
+  registerPlay,
+}: {
+  registerPlay: (fn: () => void) => void;
+}) {
   const ref = useRef<HTMLElement>(null);
 
   useIsomorphicLayoutEffect(() => {
@@ -27,7 +30,7 @@ export default function Hero() {
       gsap.set(lines, { yPercent: 0 });
       gsap.set(rest, { autoAlpha: 1, y: 0 });
       gsap.set("[data-nav]", { autoAlpha: 1, y: 0 });
-      heroIntro.play = () => {};
+      registerPlay(() => {});
       return;
     }
 
@@ -35,7 +38,7 @@ export default function Hero() {
     gsap.set(rest, { autoAlpha: 0, y: 24 });
     gsap.set("[data-nav]", { autoAlpha: 0, y: -20 });
 
-    heroIntro.play = play;
+    registerPlay(play);
 
     // hero parallax on scroll
     const ctx = gsap.context(() => {
@@ -102,8 +105,9 @@ export default function Hero() {
       </h1>
       <div className="hero__meta">
         <p className="hero__lead" data-fade>
-          We turn ideas into working products in days, not quarters. AI, WebGL,
-          and onchain experiments — built and shipped in public.
+          Working prototypes over pitch decks — AI toys, WebGL worlds, and
+          onchain experiments, built in the open and shipped before the idea
+          gets cold.
         </p>
         <div className="hero__scroll" data-fade>
           Explore the work <span>↓</span>

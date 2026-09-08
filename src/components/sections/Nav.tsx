@@ -11,7 +11,7 @@ export default function Nav() {
           work
         </a>
         <a href="#manifesto" data-hover>
-          ethos
+          manifesto
         </a>
       </nav>
     </header>

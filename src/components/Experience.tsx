@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ScrollTrigger } from "@/lib/gsap";
-import { heroIntro } from "./heroIntro";
 import { SmoothScrollProvider, useSmoothScroll } from "./SmoothScrollProvider";
 
 import Preloader from "./Preloader";
@@ -21,9 +20,18 @@ import Vision from "./sections/About";
 import Footer from "./sections/Footer";
 
 export default function Experience() {
+  return (
+    <SmoothScrollProvider>
+      <ExperienceInner />
+    </SmoothScrollProvider>
+  );
+}
+
+function ExperienceInner() {
   const [ready, setReady] = useState(false);
   const { setAccent } = useSmoothScroll();
   const router = useRouter();
+  const playIntro = useRef<() => void>(() => {});
 
   const handleSelect = (id: string) => {
     router.push(`/work/${id}`);
@@ -37,14 +45,14 @@ export default function Experience() {
   const handleLoaded = () => {
     setReady(true);
     requestAnimationFrame(() => {
-      heroIntro.play?.();
+      playIntro.current();
       // re-measure now that layout/fonts have settled
       ScrollTrigger.refresh();
     });
   };
 
   return (
-    <SmoothScrollProvider>
+    <>
       <WebGLBackground />
       <Cursor />
       <CursorSparks />
@@ -55,14 +63,13 @@ export default function Experience() {
       <Nav />
 
       <main className="shell">
-        <Hero />
+        <Hero registerPlay={(fn) => (playIntro.current = fn)} />
         <Marquee />
         <Manifesto />
         <CurveGallery onSelect={handleSelect} />
         <Vision />
         <Footer />
       </main>
-
-    </SmoothScrollProvider>
+    </>
   );
 }

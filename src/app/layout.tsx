@@ -26,7 +26,7 @@ const description =
   "A public portfolio of working prototypes, remixes, and live products at the edge of AI, WebGL, and onchain culture.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tynf.vercel.app"),
+  metadataBase: new URL("https://thisyearnofear.com"),
   title: "thisyearnofear — experimental products",
   description,
   openGraph: {

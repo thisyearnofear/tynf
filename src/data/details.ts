@@ -114,7 +114,7 @@ export const details: Record<string, ProjectDetail> = {
     uses: ["Social profile art", "Personalized gifts", "Nostalgia experiments"],
     note: "Forked from vishalshenoy's ghiblify.",
   },
-  Saywaht: {
+  saywaht: {
     what: "A meme-to-token platform on Zora.",
     highlights: [
       "Turn a take into a token and a joke into a collectible.",

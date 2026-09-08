@@ -137,7 +137,7 @@ export const projects: Project[] = [
     repo: "https://github.com/thisyearnofear/ghiblify",
   },
   {
-    id: "Saywaht",
+    id: "saywaht",
     title: "SAYWAHT",
     tagline: "Memes as tokens on Zora.",
     description:
