@@ -32,21 +32,6 @@ export const projects: Project[] = [
     repo: "https://github.com/udirobert/enigmagift",
   },
   {
-    id: "cognivern",
-    title: "COGNIVERN",
-    tagline: "Policy and proof for what agents spend.",
-    description:
-      "A mandate, policy and evidence layer for autonomous agent spend — sealed-bid vendor auctions on a Canton ledger, confidential compute rails, and a run/evidence ledger that justifies every payment.",
-    year: "2026",
-    role: "Infrastructure · AI · Onchain",
-    language: "TypeScript",
-    tags: ["AI", "Onchain", "Infrastructure"],
-    accent: "#3fbf7f",
-    status: "live",
-    href: "https://cognivern.persidian.com",
-    repo: "https://github.com/thisyearnofear/cognivern",
-  },
-  {
     id: "miseenmosh",
     title: "MISE EN MOSH",
     tagline: "Everything in its place. Until the tickets start flying.",
