@@ -46,7 +46,7 @@ const PROJECTS = [
       `${colorLock("teal")} A stationary spin bike rendered as glowing wireframe circuitry, motion-blurred wheel throwing off streaks of light like a financial ticker, ${STYLE}`,
   },
   {
-    id: "directors-canvas",
+    id: "auteur",
     prompt:
       `${colorLock("violet")} An empty frame in mid-air assembling itself out of drifting brushstrokes and light particles into interface panels, painterly and unfinished at the edges, ${STYLE}`,
   },

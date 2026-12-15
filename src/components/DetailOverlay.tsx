@@ -9,6 +9,15 @@ import { projects } from "@/data/projects";
 import { details } from "@/data/details";
 import type { Project, ProjectStatus } from "@/data/projects";
 
+// motion heroes: projects with a generated living hero loop (Adobe Firefly
+// image-to-video, see public/assets/adobe/PROVENANCE.md). The static hero
+// stays the poster and the fallback for reduced-motion.
+const HERO_VIDEOS: Record<string, string> = {
+  futureselves: "/assets/adobe/heroes/futureselves-loop.mp4",
+  lattency: "/assets/adobe/heroes/lattency-loop.mp4",
+  detective: "/assets/adobe/heroes/detective-loop.mp4",
+};
+
 export default function DetailOverlay({
   project,
   origin,
@@ -170,13 +179,31 @@ export default function DetailOverlay({
       <div className="detail-overlay__scroll" ref={scrollRef}>
         <header className="detail__hero">
           <div className="detail__hero-image" data-fade>
-            <Image
-              src={`/projects/hero/${project.id}.jpg`}
-              alt=""
-              fill
-              sizes="(max-width: 760px) 100vw, 1200px"
-              priority
-            />
+            {HERO_VIDEOS[project.id] ? (
+              <video
+                src={HERO_VIDEOS[project.id]}
+                poster={`/projects/hero/${project.id}.jpg`}
+                autoPlay
+                muted
+                loop
+                playsInline
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                }}
+              />
+            ) : (
+              <Image
+                src={`/projects/hero/${project.id}.jpg`}
+                alt=""
+                fill
+                sizes="(max-width: 760px) 100vw, 1200px"
+                priority
+              />
+            )}
           </div>
           <p className="detail__eyebrow" data-fade>
             {project.year} · {project.role}

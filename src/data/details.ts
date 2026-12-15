@@ -44,7 +44,7 @@ export const details: Record<string, ProjectDetail> = {
       "Most fitness apps reward outcomes. Spinchain rewards showing up — because the hardest part of a workout is usually getting there.",
     note: "Where fitness meets protocol design.",
   },
-  "directors-canvas": {
+  auteur: {
     what: "A generative UI canvas powered by Runway.",
     highlights: [
       "Describe a scene; the controls compose themselves in real time.",
